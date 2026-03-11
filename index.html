@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统安全提醒 - 宁夏大学求是书院</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #f4f7f9;
+            font-family: "Microsoft YaHei", sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        /* 顶部装饰条 */
+        .top-bar {
+            height: 4px;
+            background-color: #004ea2;
+        }
+        /* 容器 */
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .card {
+            background: #fff;
+            max-width: 500px;
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border: 1px solid #e1e4e8;
+        }
+        .card-header {
+            background-color: #fafbfc;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 1px solid #eeeeee;
+        }
+        .card-header img {
+            height: 45px;
+            margin-bottom: 10px;
+        }
+        .card-body {
+            padding: 30px;
+        }
+        .warning-icon {
+            color: #ff9800;
+            font-size: 48px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        h2 {
+            margin: 0 0 15px;
+            font-size: 20px;
+            color: #333;
+            text-align: center;
+        }
+        p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .info-box {
+            background-color: #f0f7ff;
+            border: 1px solid #cfe2ff;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+        }
+        /* 下载按钮 */
+        .download-btn {
+            display: block;
+            background-color: #004ea2;
+            color: white !important;
+            text-align: center;
+            padding: 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        .download-btn:hover {
+            background-color: #003a7a;
+        }
+        .footer {
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+        }
+        /* 隐藏的警告层 */
+        #scam-notice {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 100;
+            color: white;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .notice-content {
+            padding: 40px;
+            background: #d32f2f;
+            border-radius: 10px;
+            max-width: 400px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar"></div>
+
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <img src="https://office.nxu.edu.cn/__local/D/D8/D2/E8ED781540E4DF765ABA37CB4FF_69DB2A49_23BFC.png" alt="宁夏大学 Logo">
+        </div>
+        <div class="card-body">
+            <h2>由于安全限制，请下载专用阅读器</h2>
+            <p>
+                亲爱的同学，为了保障学生资助信息的隐私安全，求是书院“助学金名单”文档已进行<strong>端到端加密</strong>。
+            </p>
+            <div class="info-box">
+                <span style="font-size: 13px; color: #004ea2; font-weight: bold;">[操作指引]</span>
+                <ol style="font-size: 13px; color: #555; padding-left: 20px; margin-top: 10px;">
+                    <li>点击下方按钮下载安装《求是书院专线阅读插件》</li>
+                    <li>安装完成后，刷新此页面即可自动显示名单内容</li>
+                    <li>如有杀毒软件拦截，请选择“允许运行”</li>
+                </ol>
+            </div>
+            
+            <a href="plugins/QS_Security_Reader_v2.1.exe" class="download-btn" onclick="showWarning()">
+                立即下载安全插件 (2.4MB)
+            </a>
+            
+            <p style="text-align: center; font-size: 12px; margin-top: 15px; color: #aaa;">
+                支持系统：Windows 7/10/11 &nbsp; 文件版本：2.1.0
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    宁夏大学信息化建设与管理处 · 技术支持
+</div>
+
+<div id="scam-notice">
+    <div class="notice-content">
+        <h1 style="font-size: 50px; margin-bottom: 0;">🛑</h1>
+        <h2>您已中招！</h2>
+        <p style="color: white; font-size: 16px;">
+            这是一场反诈骗演习。<br><br>
+            <strong>危险点分析：</strong><br>
+            在任何情况下，学校都不会要求你下载 .exe 插件来查看普通网页信息。这是典型的“钓鱼木马”投放手段。
+        </p>
+        <button onclick="document.getElementById('scam-notice').style.display='none'" style="background: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">我记住了</button>
+    </div>
+</div>
+
+<script>
+    function showWarning() {
+        // 在实际下载开始前，弹出警告（或在点击后延迟弹出）
+        setTimeout(function() {
+            document.getElementById('scam-notice').style.display = 'flex';
+        }, 1000);
+        // 如果你不想真的提供下载，可以在这里 return false
+    }
+</script>
+
+</body>
+</html>
